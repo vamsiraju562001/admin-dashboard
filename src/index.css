@@ -1,0 +1,58 @@
+/*
+ * Tailwind v4 + MUI interop.
+ *
+ * Two things make them coexist instead of fighting:
+ *
+ * 1. Preflight is NOT imported. MUI's <CssBaseline> owns the reset; loading
+ *    both means Tailwind's `button { background: transparent }` style resets
+ *    strip MUI components bare.
+ * 2. MUI's emotion styles are wrapped in `@layer mui` by
+ *    <StyledEngineProvider enableCssLayer> in main.jsx. Layer order below puts
+ *    `utilities` last, so a Tailwind utility reliably beats an MUI default
+ *    without !important.
+ */
+@layer theme, mui, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Mode-aware design tokens. Values come from the validated viz palette in
+   src/theme/palette.js — keep the two in sync. */
+:root {
+  --app-plane: #f9f9f7;
+  --app-surface: #fcfcfb;
+  --app-ink: #0b0b0b;
+  --app-ink-secondary: #52514e;
+  --app-ink-muted: #898781;
+  --app-grid: #e1e0d9;
+  --app-border: rgb(11 11 11 / 0.1);
+}
+
+:root[data-theme='dark'] {
+  --app-plane: #0d0d0d;
+  --app-surface: #1a1a19;
+  --app-ink: #ffffff;
+  --app-ink-secondary: #c3c2b7;
+  --app-ink-muted: #898781;
+  --app-grid: #2c2c2a;
+  --app-border: rgb(255 255 255 / 0.1);
+}
+
+/* `inline` keeps the var() reference intact, so bg-surface follows the theme. */
+@theme inline {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-plane: var(--app-plane);
+  --color-surface: var(--app-surface);
+  --color-ink: var(--app-ink);
+  --color-ink-secondary: var(--app-ink-secondary);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-grid: var(--app-grid);
+  --color-hairline: var(--app-border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
